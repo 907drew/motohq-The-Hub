@@ -2498,6 +2498,12 @@ Oil capacity
 #events article a{display:block;text-decoration:none;color:white;font-size:16px;font-weight:bold;line-height:1.45}
 #events article a:last-child{color:#ff984e;font-size:13px;margin-top:10px}
 #events article.pending small{color:#ff9494}
+#events .monthEvent{display:grid;grid-template-columns: minmax(76px,22%) minmax(0,1fr);gap:10px;align-items:center}
+#events .monthEvent a:first-child{font-size:14px;color:#98edbf}
+#events .monthEvent.pending a:first-child{color:#ff9494}
+#events .monthEvent a:last-child{font-size:15px;color:#fff;margin:0}
+#events .monthEvent small{display:block;font-weight:400;margin-top:3px}
+#events .monthEvent a:hover{text-decoration:underline}
 #events #jump{width:100%;text-align:left;color:#ffad76;margin-top:10px}
 #events [hidden]{display:none}
 #events :is(button,select){cursor:pointer}
@@ -2676,7 +2682,8 @@ Oil capacity
      }
      cell.onclick=()=>{selected=s;render();grid.querySelector('[aria-pressed=true]').focus({preventScroll:true})};
    }
-   const total=list.filter(e=>e[0]<key(next)&&e[1]>key(first)).length;
+   const monthly=list.filter(e=>e[0]<key(next)&&e[1]>key(first));
+   const total=monthly.length;
    q('#raceCount').textContent=total+(total===1?' event':' events');
    agenda.replaceChildren();
    make(agenda,'h2',(selected===today?'Today · ':'')+label(selected,{weekday:'long',month:'long',day:'numeric'}));
@@ -2690,6 +2697,20 @@ Oil capacity
      make(card,'small',[series,bike,drive,pending?'Projected':'Published'].join(' · '));
      const cal=make(card,'a',label(start)+(last===start?'':' – '+label(last))+' · Google Calendar ↗');
      cal.href='https://calendar.google.com/calendar/r/day/'+selected.replaceAll('-','/');
+     for(const a of [source,cal]){a.target='_blank';a.rel='noopener noreferrer'}
+   }
+   if(total)make(agenda,'h2',monthName(m)+' events');
+   for(const [start,end,name,series,bike,drive,url,pending] of monthly){
+     const card=make(agenda,'article',''),last=key(add(date(end),-1));
+     card.className='monthEvent'+(pending?' pending':'');
+     const range=label(start)+(start===last?'':' – '+(start.slice(0,7)===last.slice(0,7)?Number(last.slice(-2)):label(last)));
+     const cal=make(card,'a',range);
+     cal.href='https://calendar.google.com/calendar/r/day/'+start.replaceAll('-','/');
+     cal.setAttribute('aria-label',range+' in Google Calendar');
+     make(cal,'small',pending?'Projected':'Published');
+     const source=make(card,'a',name+' ↗');
+     source.href=url;
+     make(source,'small',[series,bike,drive].join(' · '));
      for(const a of [source,cal]){a.target='_blank';a.rel='noopener noreferrer'}
    }
    const upcoming=list.find(e=>e[0]>selected);
