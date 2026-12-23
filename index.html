@@ -2469,27 +2469,53 @@ Oil capacity
 
 <main id="events" class="page">
 <style>
-#events h1{font-size:clamp(23px,5vw,38px);line-height:1.15}
-#events h2{font-size:17px;color:#ff892f;margin:25px 0 10px;letter-spacing:1px}
-#events .race{display:grid;grid-template-columns: minmax(85px,22%) 1fr;gap:12px;padding:15px 12px;background:#191919;color:white;text-decoration:none;border:1px solid #363636;border-radius:12px;margin-bottom:8px;line-height:1.4;font-size:15px}
-#events .race:hover,#events .race:focus-visible{border-color:#ff892f;background:#242424}
-#events small{display:block;color:#ccc;font-size:13px;margin-top:4px}
-#events .race a:first-child small:first-child{color:#86dfad;font-size:11px;letter-spacing:.6px}
-#events .pending a:first-child,#events .pending a:first-child small{color:#ff7474}
-#events .pending{border-left:3px solid #ea4848}
-#events .race a{color:inherit;text-decoration:none;overflow-wrap:anywhere}
-#events .race a:first-child{font-weight:700}
-#events .race a:hover strong,#events .race a:hover small:last-child{text-decoration:underline}
-#events select{background:#222;color:white;border:1px solid #555;padding:10px;border-radius:8px;margin:12px 4px 0 0}
+#events h1{font-size:clamp(21px,5vw,32px);margin:10px 0 4px}
+#events small{color:#bbb;font-size:12px;line-height:1.5}
+#events .bar{display:flex;gap:6px;margin:12px 0;align-items:center}
+#events :is(button,select){color:#fff;background:#191919;border:1px solid #383838;border-radius:9px;min-height:42px;padding:6px 10px;min-width:0;font-weight:700;font-size:14px}
+#events select{flex:1}
+#events #monthPick{font-size:18px;text-align:center}
+#events .step{width:42px;font-size:22px}
+#events #goToday{color:#ff914d}
+#events .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+#events .days>span{text-align:center;color:#aaa;font-size:11px;font-weight:bold;padding:5px 0}
+#events .day{display:flex;flex-direction:column;align-items:stretch;gap:3px;text-align:left;padding:4px 2px;min-height:clamp(56px,11vw,89px);border-radius:6px;background:#121212;border-color:#292929}
+#events .day.weekend{background:#211c19}
+#events .day.outside{background:#0c0c0c;color:#888}
+#events .day[aria-pressed=true]{border-color:white;box-shadow:inset 0 0 0 1px white}
+#events .day[aria-current=date]{background:#492409;border-color:#ff792b}
+#events .day b{font-size:13px;width:24px;line-height:23px;text-align:center;border-radius:50%}
+#events [aria-current=date] b{background:#ff792b;color:#100900}
+#events .tag{font-size:clamp(9px,2vw,12px);padding:3px 1px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;border-radius:3px;text-align:center;background:#18382a;color:#98edbf}
+#events .projected{color:#ff9494;background:#451e21}
+#events .legend{display:flex;gap:10px;flex-wrap:wrap;margin:9px 0;font-size:12px;color:#98edbf}
+#events .legend span:first-child{color:#ff914d}
+#events .legend span:last-child{color:#ff9494}
+#events #raceCount{margin-left:auto;color:#ccc}
+#events h2{font-size:18px;margin:18px 0 10px}
+#events article{background:#191919;border-radius:10px;margin:8px 0;padding:13px;border-left:3px solid #98edbf}
+#events article.pending{border-color:#ff7474}
+#events article a{display:block;text-decoration:none;color:white;font-size:16px;font-weight:bold;line-height:1.45}
+#events article a:last-child{color:#ff984e;font-size:13px;margin-top:10px}
+#events article.pending small{color:#ff9494}
+#events #jump{width:100%;text-align:left;color:#ffad76;margin-top:10px}
+#events [hidden]{display:none}
+#events :is(button,select){cursor:pointer}
+#events :is(button,select,a):focus-visible{outline:2px solid #ffad76;outline-offset:1px}
 </style>
 <h1>SHOW THE FUCK UP <span class="orange">2027</span></h1>
-<small>Adventure Edition · Dec 22, 2026 snapshot</small>
-<small>One way from Mountainburg, AR, without towing or stops. Verify red projected dates before travel.</small>
-<select aria-label="Activity"><option value="">All activities</option><option>Reba</option><option>Daisy</option><option>Sue</option><option>Extras</option></select>
-<select aria-label="Status"><option value="">All dates</option><option>Published</option><option>Projected</option></select>
-<select aria-label="Month"><option value="">All months</option></select>
-<small id="raceCount" aria-live="polite"></small>
-<div id="agenda"></div>
+<small>Adventure Edition · December 22, 2026 snapshot</small>
+<div class="bar"><select aria-label="Activity"><option value="">All activities</option><option>Reba</option><option>Daisy</option><option>Sue</option><option>Extras</option></select>
+<select aria-label="Status"><option value="">All dates</option><option>Published</option><option>Projected</option></select></div>
+<div class="bar"><button class="step" id="prevMonth" aria-label="Previous month">‹</button>
+<select id="monthPick" aria-label="Month"></select>
+<button class="step" id="nextMonth" aria-label="Next month">›</button>
+<button id="goToday">Today</button></div>
+<div class="days" id="monthGrid"></div>
+<div class="legend"><span>● Today</span><span>● Published</span><span>● Projected</span><span id="raceCount"></span></div>
+<div id="agenda" aria-live="polite"></div>
+<button id="jump"></button>
+<p><small>Drive times are one way from Mountainburg, without towing or stops. Verify projected dates before travel.</small></p>
 <script>
 (()=>{
  const events=[
@@ -2597,53 +2623,97 @@ Oil capacity
 ["2027-11-06","2027-11-08","Ozarks Int’l Raceway, MO","Evolve GT","Daisy","4–4.5h","https://evolvegt.com/events/",false],
 ["2027-11-20","2027-11-22","Mt. Nebo Enduro, Dardanelle AR","Enduro","Sue","1h 25m","https://www.arkansasenduroseries.com/",true]
  ];
- const root=document.getElementById('events'),[activity,status,month]=root.querySelectorAll('select');
- const agenda=root.querySelector('#agenda');
- const date=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
- const make=(parent,tag,label='')=>{
+ const root=document.getElementById('events'),q=s=>root.querySelector(s);
+ const [activity,status,month]=root.querySelectorAll('select');
+ const grid=q('#monthGrid'),agenda=q('#agenda'),jump=q('#jump');
+ const make=(parent,tag,text)=>{
    const el=document.createElement(tag);
-   el.textContent=label;
+   el.textContent=text;
    parent.append(el);
    return el;
  };
- const months=Array.from({length:12},(_,i)=>new Date(2027,i,1).toLocaleString('en-US',{month:'long'}));
- months.forEach((name,i)=>month.add(new Option(name,String(i+1))));
- function filter(){
-   agenda.replaceChildren();
-   let count=0,group,previous;
-   for(const [start,end,name,series,bike,drive,url,pending] of events){
-     const state=pending?'Projected':'Published';
-     const first=new Date(start),last=new Date(Date.parse(end)-86400000);
-     const m=first.getUTCMonth()+1;
-     if(activity.value && activity.value!==bike || status.value && status.value!==state ||
-       month.value && (+month.value<m || +month.value>last.getUTCMonth()+1)) continue;
-     const key=+month.value||m;
-     if(previous!==key){
-       group=make(agenda,'section');
-       make(group,'h2',months[key-1]);
-       previous=key;
-     }
-     const card=make(group,'article');
-     card.className=pending?'race pending':'race';
-     let range=date(first);
-     if(+first!==+last) range+='–'+(m===last.getUTCMonth()+1?last.getUTCDate():date(last));
-     const day=make(card,'a',range);
-     day.href='https://calendar.google.com/calendar/r/day/'+start.replaceAll('-','/');
-     day.setAttribute('aria-label','Open '+range+' in Google Calendar');
-     make(day,'small',state.toUpperCase());
-     make(day,'small','Calendar ↗');
-     const source=make(card,'a');
-     source.href=url;
-     for(const link of [day,source]){link.target='_blank';link.rel='noopener noreferrer';}
-     make(source,'strong',name);
-     make(source,'small',series+' · '+bike+' · '+drive);
-     make(source,'small','Event page ↗');
-     count++;
-   }
-   root.querySelector('#raceCount').textContent=count?count+(count===1?' event':' events'):'No events match. Try another month or activity.';
+ const pad=n=>String(n).padStart(2,'0');
+ const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+ const date=s=>new Date(s+'T12:00:00');
+ const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
+ const label=(s,opts={month:'short',day:'numeric'})=>date(s).toLocaleDateString('en-US',opts);
+ const monthName=s=>label(s+'-01',{month:'long',year:'numeric'});
+ let today=key(new Date()),selected=today;
+ const active=(e,s)=>e[0]<=s&&s<e[1];
+ const matches=()=>events.filter(e=>(!activity.value||activity.value===e[4])&&(!status.value||status.value===(e[7]?'Projected':'Published')));
+ function showMonth(m){
+   const first=matches().find(e=>e[0].slice(0,7)<=m&&e[1]>m+'-01');
+   selected=today.startsWith(m)?today:first&&first[0].startsWith(m)?first[0]:m+'-01';
+   render();
  }
- root.addEventListener('change',filter);
- filter();
+ function step(n){
+   const d=date(selected);
+   showMonth(key(new Date(d.getFullYear(),d.getMonth()+n,1,12)).slice(0,7));
+ }
+ function render(){
+   const m=selected.slice(0,7),first=date(m+'-01'),next=new Date(first.getFullYear(),first.getMonth()+1,1,12);
+   const list=matches(),days=add(next,-1).getDate();
+   month.replaceChildren();
+   const choices=new Set([m,today.slice(0,7)]);
+   for(let i=1;i<=12;i++) choices.add('2027-'+pad(i));
+   for(const value of [...choices].sort())month.add(new Option(monthName(value),value));
+   month.value=m;
+   grid.replaceChildren();
+   for(const day of ['SUN','MON','TUE','WED','THU','FRI','SAT'])make(grid,'span',day);
+   const cells=Math.ceil((first.getDay()+days)/7)*7;
+   for(let i=0;i<cells;i++){
+     const s=key(add(first,i-first.getDay())),items=list.filter(e=>active(e,s));
+     const cell=make(grid,'button','');
+     cell.className='day'+(i%7===0||i%7===6?' weekend':'')+(s.startsWith(m)?'':' outside');
+     cell.setAttribute('aria-pressed',String(s===selected));
+     if(s===today)cell.setAttribute('aria-current','date');
+     cell.setAttribute('aria-label',[label(s,{dateStyle:'full'}),...items.map(e=>e[2])].join(', '));
+     make(cell,'b',Number(s.slice(-2)));
+     for(const e of items){
+       const tag=make(cell,'span',e[3].replace('AXC/MXC','AXC'));
+       tag.className='tag'+(e[7]?' projected':'');
+       tag.title=e[2];
+     }
+     cell.onclick=()=>{selected=s;render();grid.querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+   }
+   const total=list.filter(e=>e[0]<key(next)&&e[1]>key(first)).length;
+   q('#raceCount').textContent=total+(total===1?' event':' events');
+   agenda.replaceChildren();
+   make(agenda,'h2',(selected===today?'Today · ':'')+label(selected,{weekday:'long',month:'long',day:'numeric'}));
+   const items=list.filter(e=>active(e,selected));
+   if(!items.length)make(agenda,'small',total?'Select a marked date to see event details.':'No matching events this month.');
+   for(const [start,end,name,series,bike,drive,url,pending] of items){
+     const card=make(agenda,'article',''),last=key(add(date(end),-1));
+     if(pending)card.className='pending';
+     const source=make(card,'a',name+' ↗');
+     source.href=url;
+     make(card,'small',[series,bike,drive,pending?'Projected':'Published'].join(' · '));
+     const cal=make(card,'a',label(start)+(last===start?'':' – '+label(last))+' · Google Calendar ↗');
+     cal.href='https://calendar.google.com/calendar/r/day/'+selected.replaceAll('-','/');
+     for(const a of [source,cal]){a.target='_blank';a.rel='noopener noreferrer'}
+   }
+   const upcoming=list.find(e=>e[0]>selected);
+   jump.hidden=!upcoming;
+   if(upcoming){
+     jump.textContent='Next · '+label(upcoming[0])+' · '+upcoming[2]+' →';
+     jump.onclick=()=>{selected=upcoming[0];render()};
+   }
+ }
+ q('#prevMonth').onclick=()=>step(-1);
+ q('#nextMonth').onclick=()=>step(1);
+ q('#goToday').onclick=()=>{today=selected=key(new Date());render()};
+ month.onchange=()=>showMonth(month.value);
+ activity.onchange=status.onchange=()=>showMonth(selected.slice(0,7));
+ function refresh(){
+   const now=key(new Date());
+   if(today===now)return;
+   if(selected===today)selected=now;
+   today=now;
+   render();
+ }
+ document.addEventListener('visibilitychange',refresh);
+ setInterval(refresh,30000);
+ render();
 })();
 </script></main>
 
