@@ -2474,101 +2474,176 @@ Oil capacity
 #events .race{display:grid;grid-template-columns: minmax(85px,22%) 1fr;gap:12px;padding:15px 12px;background:#191919;color:white;text-decoration:none;border:1px solid #363636;border-radius:12px;margin-bottom:8px;line-height:1.4;font-size:15px}
 #events .race:hover,#events .race:focus-visible{border-color:#ff892f;background:#242424}
 #events small{display:block;color:#ccc;font-size:13px;margin-top:4px}
-#events .race b small{color:#86dfad;font-size:11px;letter-spacing:.6px}
-#events .pending b,#events .pending b small{color:#ff7474}
+#events .race a:first-child small:first-child{color:#86dfad;font-size:11px;letter-spacing:.6px}
+#events .pending a:first-child,#events .pending a:first-child small{color:#ff7474}
 #events .pending{border-left:3px solid #ea4848}
+#events .race a{color:inherit;text-decoration:none;overflow-wrap:anywhere}
+#events .race a:first-child{font-weight:700}
+#events .race a:hover strong,#events .race a:hover small:last-child{text-decoration:underline}
 #events select{background:#222;color:white;border:1px solid #555;padding:10px;border-radius:8px;margin:12px 4px 0 0}
 </style>
 <h1>SHOW THE FUCK UP <span class="orange">2027</span></h1>
-<small>Estimated one-way drive from Mountainburg, AR · Before towing or stops</small>
-<small>Red dates are projected or awaiting verification.</small>
-<select aria-label="Bike"><option value="">All bikes</option><option>Reba</option><option>Daisy</option><option>Sue</option></select>
-<select aria-label="Status"><option value="">All dates</option><option>Locked</option><option>Pending</option></select>
-<small id="raceCount"></small><section><h2>January</h2><a class="race " data-bike="Reba" data-status="Locked" href="https://hillbillygranprix.com/events/round6-25" target="_blank" rel="noopener noreferrer"><b>Jan 31<small>LOCKED</small></b><span><strong>Oldfield Mountains, MO</strong><small>HGP · Reba · ~3h 30m</small><small>Event page ↗</small></span></a>
-</section><section><h2>February</h2><a class="race pending" data-bike="Reba" data-status="Pending" href="https://axcracing.com/axc-mxc-schedule/" target="_blank" rel="noopener noreferrer"><b>Feb 13–14<small>PENDING</small></b><span><strong>Thayer Extreme, Couch, MO</strong><small>AXC/MXC · Reba · ~4 hr</small><small>Series / venue ↗</small></span></a>
-<a class="race " data-bike="Reba" data-status="Locked" href="https://hillbillygranprix.com/events/round5-26" target="_blank" rel="noopener noreferrer"><b>Feb 20–21<small>LOCKED</small></b><span><strong>Hardwood Hills Ranch, Mansfield, MO</strong><small>HGP · Reba · ~4 hr</small><small>Event page ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://axcracing.com/axc-mxc-schedule/" target="_blank" rel="noopener noreferrer"><b>Feb 20–21<small>PENDING</small></b><span><strong>Harrison Hare Scramble, AR</strong><small>AXC/MXC · Reba · ~2 hr</small><small>Series / venue ↗</small></span></a>
-</section><section><h2>March</h2><a class="race " data-bike="Reba" data-status="Locked" href="https://hillbillygranprix.com/events/round4-25" target="_blank" rel="noopener noreferrer"><b>Mar 6–7<small>LOCKED</small></b><span><strong>The Compound, Rueter, MO</strong><small>HGP · Reba · ~3h 30m</small><small>Event page ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://ahscs.com/schedule/" target="_blank" rel="noopener noreferrer"><b>Mar 7<small>PENDING</small></b><span><strong>Darrell Judy Memorial, Boston, AR</strong><small>AHSCS · Reba · ~1 hr</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Daisy" data-status="Pending" href="https://www.hallettracing.net/events/motorcycle-lapping-days/" target="_blank" rel="noopener noreferrer"><b>Mar 13–14<small>PENDING</small></b><span><strong>Hallett Lapping 1, OK</strong><small>HMRC · Daisy · ~2h 45m</small><small>Series / venue ↗</small></span></a>
-<a class="race " data-bike="Reba" data-status="Locked" href="https://hillbillygranprix.com/events/round3-25" target="_blank" rel="noopener noreferrer"><b>Mar 20–21<small>LOCKED</small></b><span><strong>Prairie's Edge, Cassville, MO</strong><small>HGP · Reba · ~2h 30m</small><small>Event page ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://axcracing.com/axc-mxc-schedule/" target="_blank" rel="noopener noreferrer"><b>Mar 20–21<small>PENDING</small></b><span><strong>Blazing Buffalo, Kingston, AR</strong><small>AXC/MXC · Reba · ~1h 30m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://www.occra.com/race-schedule/" target="_blank" rel="noopener noreferrer"><b>Mar 27–28<small>PENDING</small></b><span><strong>Rock'n A Farm, Macomb, OK</strong><small>OCCRA · Reba · ~3h 30m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://ahscs.com/schedule/" target="_blank" rel="noopener noreferrer"><b>Mar 28<small>PENDING</small></b><span><strong>Sawbriar Bramble, Haworth, OK</strong><small>AHSCS · Reba · ~3 hr</small><small>Series / venue ↗</small></span></a>
-</section><section><h2>April</h2><a class="race " data-bike="Reba" data-status="Locked" href="https://hillbillygranprix.com/events/round1-25" target="_blank" rel="noopener noreferrer"><b>Apr 3–4<small>LOCKED</small></b><span><strong>Loaiza Farms, Westphalia, MO</strong><small>HGP · Reba · ~5h 30m</small><small>Event page ↗</small></span></a>
-<a class="race " data-bike="Daisy" data-status="Locked" href="https://cmraracing.com/2024-schedule/?event_id1=6763" target="_blank" rel="noopener noreferrer"><b>Apr 3–4<small>LOCKED</small></b><span><strong>Hallett, OK</strong><small>CMRA · Daisy · ~2h 45m</small><small>Friday lapping · Apr 2</small><small>Event page ↗</small></span></a>
-<a class="race " data-bike="Sue" data-status="Locked" href="https://www.ironmountainxc.com/" target="_blank" rel="noopener noreferrer"><b>Apr 4<small>LOCKED</small></b><span><strong>Iron Mountain XC, Caddo Valley, AR</strong><small>AMBCS · Sue · ~3 hr</small><small>Event page ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://www.occra.com/race-schedule/" target="_blank" rel="noopener noreferrer"><b>Apr 10–11<small>PENDING</small></b><span><strong>Sasquatch Track, Sasakwa, OK</strong><small>OCCRA · Reba · ~3 hr</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://ahscs.com/schedule/" target="_blank" rel="noopener noreferrer"><b>Apr 11<small>PENDING</small></b><span><strong>Bear Creek, Kirby, AR</strong><small>AHSCS · Reba · ~3 hr</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Daisy" data-status="Pending" href="https://evolvegt.com/tracks/ozarks-2/" target="_blank" rel="noopener noreferrer"><b>Apr 16–18<small>PENDING</small></b><span><strong>Ozarks International Raceway, MO</strong><small>Evolve GT · Daisy · ~4–4h 30m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://www.occra.com/race-schedule/" target="_blank" rel="noopener noreferrer"><b>Apr 24–25<small>PENDING</small></b><span><strong>Full Throttle, Okmulgee, OK</strong><small>OCCRA · Reba · ~2 hr</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Daisy" data-status="Pending" href="https://eaglescanyon.com/event/ridesmart-motorcycle-school/" target="_blank" rel="noopener noreferrer"><b>Apr 24–26<small>PENDING</small></b><span><strong>Eagles Canyon Raceway, TX</strong><small>RideSmart · Daisy · ~5h 15m</small><small>Series / venue ↗</small></span></a>
-</section><section><h2>May</h2><a class="race pending" data-bike="Reba" data-status="Pending" href="https://axcracing.com/axc-mxc-schedule/" target="_blank" rel="noopener noreferrer"><b>May 1–2<small>PENDING</small></b><span><strong>Humming Pines Rumble, St. Joe, AR</strong><small>AXC/MXC · Reba · ~2h 30m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Sue" data-status="Pending" href="https://ambcs.com/trails" target="_blank" rel="noopener noreferrer"><b>May 2<small>PENDING</small></b><span><strong>Old Post, Russellville, AR</strong><small>AMBCS · Sue · ~1h 30m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Daisy" data-status="Pending" href="https://www.hallettracing.net/events/motorcycle-lapping-days/" target="_blank" rel="noopener noreferrer"><b>May 8–9<small>PENDING</small></b><span><strong>Hallett Lapping 2, OK</strong><small>HMRC · Daisy · ~2h 45m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://ahscs.com/schedule/" target="_blank" rel="noopener noreferrer"><b>May 16<small>PENDING</small></b><span><strong>Spring River GP, Black Rock, AR</strong><small>AHSCS · Reba · ~4h 30m</small><small>Series / venue ↗</small></span></a>
-<a class="race " data-bike="Sue" data-status="Locked" href="https://ozstagerace.com/" target="_blank" rel="noopener noreferrer"><b>May 27–30<small>LOCKED</small></b><span><strong>OZ Stage Race, Bentonville/Bella Vista, AR</strong><small>OZ · Sue · ~1 hr</small><small>Event page ↗</small></span></a>
-<a class="race pending" data-bike="Daisy" data-status="Pending" href="https://evolvegt.com/tracks/ozarks-2/" target="_blank" rel="noopener noreferrer"><b>May 29–30<small>PENDING</small></b><span><strong>Ozarks International Raceway, MO</strong><small>Evolve GT · Daisy · ~4–4h 30m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://www.occra.com/race-schedule/" target="_blank" rel="noopener noreferrer"><b>May 29–30<small>PENDING</small></b><span><strong>Rose Ranch, Ardmore, OK</strong><small>OCCRA · Reba · ~4 hr</small><small>Series / venue ↗</small></span></a>
-</section><section><h2>June</h2><a class="race " data-bike="Daisy" data-status="Locked" href="https://cmraracing.com/2024-schedule/?event_id1=6771" target="_blank" rel="noopener noreferrer"><b>Jun 11–13<small>LOCKED</small></b><span><strong>Eagles Canyon Raceway, TX</strong><small>CMRA · Daisy · ~5h 15m</small><small>Event page ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://www.occra.com/race-schedule/" target="_blank" rel="noopener noreferrer"><b>Jun 12–13<small>PENDING</small></b><span><strong>Rock'n A Farm, Macomb, OK</strong><small>OCCRA · Reba · ~3h 30m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Daisy" data-status="Pending" href="https://www.hallettracing.net/events/motorcycle-lapping-days/" target="_blank" rel="noopener noreferrer"><b>Jun 12–13<small>PENDING</small></b><span><strong>Hallett Lapping 3, OK</strong><small>HMRC · Daisy · ~2h 45m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://axcracing.com/axc-mxc-schedule/" target="_blank" rel="noopener noreferrer"><b>Jun 12–13<small>PENDING</small></b><span><strong>Hillarosa Havoc, Blevins, AR</strong><small>AXC/MXC · Reba · ~3 hr</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://ahscs.com/schedule/" target="_blank" rel="noopener noreferrer"><b>Jun 13<small>PENDING</small></b><span><strong>Coyote Ugly, Dardanelle, AR</strong><small>AHSCS · Reba · ~1h 30m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Daisy" data-status="Pending" href="https://evolvegt.com/tracks/ozarks-2/" target="_blank" rel="noopener noreferrer"><b>Jun 19–20<small>PENDING</small></b><span><strong>Ozarks International Raceway, MO</strong><small>Evolve GT · Daisy · ~4–4h 30m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Sue" data-status="Pending" href="https://ambcs.com/trails" target="_blank" rel="noopener noreferrer"><b>Jun 20<small>PENDING</small></b><span><strong>Monument Mayhem, Hobbs State Park, AR</strong><small>AMBCS · Sue · ~1h 30m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://www.forwardmotionharescrambles.com/event-list" target="_blank" rel="noopener noreferrer"><b>Jun 26–27<small>PENDING</small></b><span><strong>Moto Farm GP, Parker, KS</strong><small>Forward Motion · Reba · ~3.5–4 hr</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://ahscs.com/schedule/" target="_blank" rel="noopener noreferrer"><b>Jun 27<small>PENDING</small></b><span><strong>Wild Lillian, Booneville, AR</strong><small>AHSCS · Reba · ~1 hr</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Sue" data-status="Pending" href="https://www.kesslermountainjam.com/" target="_blank" rel="noopener noreferrer"><b>Jun 27<small>PENDING</small></b><span><strong>Kessler Mountain Jam, Fayetteville, AR</strong><small>AMBCS · Sue · ~40 min</small><small>Event page ↗</small></span></a>
-</section><section><h2>July</h2><a class="race pending" data-bike="Reba" data-status="Pending" href="https://axcracing.com/axc-mxc-schedule/" target="_blank" rel="noopener noreferrer"><b>Jul 3–4<small>PENDING</small></b><span><strong>Founders, Pettigrew, AR</strong><small>AXC/MXC · Reba · ~1 hr</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Daisy" data-status="Pending" href="https://www.hallettracing.net/events/motorcycle-lapping-days/" target="_blank" rel="noopener noreferrer"><b>Jul 3–4<small>PENDING</small></b><span><strong>Hallett Lapping 4, OK</strong><small>HMRC · Daisy · ~2h 45m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Sue" data-status="Pending" href="https://ambcs.com/trails" target="_blank" rel="noopener noreferrer"><b>Jul 18<small>PENDING</small></b><span><strong>Coler Crush, Bentonville, AR</strong><small>AMBCS · Sue · ~1 hr</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Daisy" data-status="Pending" href="https://eaglescanyon.com/event/ridesmart-motorcycle-school/" target="_blank" rel="noopener noreferrer"><b>Jul 23–25<small>PENDING</small></b><span><strong>Eagles Canyon Raceway, TX</strong><small>RideSmart · Daisy · ~5h 15m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Daisy" data-status="Pending" href="https://evolvegt.com/tracks/ozarks-2/" target="_blank" rel="noopener noreferrer"><b>Jul 24–25<small>PENDING</small></b><span><strong>Ozarks International Raceway, MO</strong><small>Evolve GT · Daisy · ~4–4h 30m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Sue" data-status="Pending" href="https://ambcs.com/trails" target="_blank" rel="noopener noreferrer"><b>Jul 25<small>PENDING</small></b><span><strong>River Valley Rumble, Fort Smith, AR</strong><small>AMBCS · Sue · ~35 min</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Sue" data-status="Pending" href="https://ambcs.com/trails" target="_blank" rel="noopener noreferrer"><b>Jul 31<small>PENDING</small></b><span><strong>Spring Hill Classic, Barling, AR</strong><small>AMBCS · Sue · ~35 min</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Daisy" data-status="Pending" href="https://www.hallettracing.net/events/motorcycle-lapping-days/" target="_blank" rel="noopener noreferrer"><b>Jul 31–Aug 1<small>PENDING</small></b><span><strong>Hallett Lapping 5, OK</strong><small>HMRC · Daisy · ~2h 45m</small><small>Series / venue ↗</small></span></a>
-</section><section><h2>August</h2><a class="race " data-bike="Daisy" data-status="Locked" href="https://cmraracing.com/2024-schedule/?event_id1=6777" target="_blank" rel="noopener noreferrer"><b>Aug 6–8<small>LOCKED</small></b><span><strong>Eagles Canyon Raceway, TX</strong><small>CMRA · Daisy · ~5h 15m</small><small>Event page ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://ahscs.com/schedule/" target="_blank" rel="noopener noreferrer"><b>Aug 8<small>PENDING</small></b><span><strong>Timber Rush, Gravelly, AR</strong><small>AHSCS · Reba · ~2 hr</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Sue" data-status="Pending" href="https://ambcs.com/trails" target="_blank" rel="noopener noreferrer"><b>Aug 8<small>PENDING</small></b><span><strong>Race Around the Lake, Alma, AR</strong><small>AMBCS · Sue · ~20 min</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://ahscs.com/schedule/" target="_blank" rel="noopener noreferrer"><b>Aug 22<small>PENDING</small></b><span><strong>James Ranch, Pocahontas, AR</strong><small>AHSCS · Reba · ~4h 30m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Daisy" data-status="Pending" href="https://evolvegt.com/tracks/ozarks-2/" target="_blank" rel="noopener noreferrer"><b>Aug 28–29<small>PENDING</small></b><span><strong>Ozarks International Raceway, MO</strong><small>Evolve GT · Daisy · ~4–4h 30m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://www.occra.com/race-schedule/" target="_blank" rel="noopener noreferrer"><b>Aug 28–29<small>PENDING</small></b><span><strong>Stroud Lake, Stroud, OK</strong><small>OCCRA · Reba · ~3 hr</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Sue" data-status="Pending" href="https://www.arkansasenduroseries.com/" target="_blank" rel="noopener noreferrer"><b>Aug 28–29<small>PENDING</small></b><span><strong>Bentonville/Bella Vista Enduro, AR</strong><small>AES · Sue · ~1 hr</small><small>Series / venue ↗</small></span></a>
-</section><section><h2>September</h2><a class="race pending" data-bike="Reba" data-status="Pending" href="https://ahscs.com/schedule/" target="_blank" rel="noopener noreferrer"><b>Sep 5<small>PENDING</small></b><span><strong>Gurdon Light, Gurdon, AR</strong><small>AHSCS · Reba · ~3h 30m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Daisy" data-status="Pending" href="https://www.hallettracing.net/events/motorcycle-lapping-days/" target="_blank" rel="noopener noreferrer"><b>Sep 11–12<small>PENDING</small></b><span><strong>Hallett Lapping 6, OK</strong><small>HMRC · Daisy · ~2h 45m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Daisy" data-status="Pending" href="https://evolvegt.com/tracks/ozarks-2/" target="_blank" rel="noopener noreferrer"><b>Sep 18–19<small>PENDING</small></b><span><strong>Ozarks International Raceway, MO</strong><small>Evolve GT · Daisy · ~4–4h 30m</small><small>Series / venue ↗</small></span></a>
-<a class="race " data-bike="Daisy" data-status="Locked" href="https://cmraracing.com/2024-schedule/?event_id1=6783" target="_blank" rel="noopener noreferrer"><b>Sep 18–19<small>LOCKED</small></b><span><strong>Hallett - Road racing debut, OK</strong><small>CMRA · Daisy · ~2h 45m</small><small>Friday lapping · Sep 17</small><small>Event page ↗</small></span></a>
-<a class="race pending" data-bike="Sue" data-status="Pending" href="https://www.arkansas.com/state-parks/experiences/park-events/northwest-arkansas-mountain-bike-championships" target="_blank" rel="noopener noreferrer"><b>Sep 18<small>PENDING</small></b><span><strong>Northwest Championship, Devil's Den, AR</strong><small>AMBCS · Sue · ~30 min</small><small>Event page ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://www.forwardmotionharescrambles.com/event-list" target="_blank" rel="noopener noreferrer"><b>Sep 18–19<small>PENDING</small></b><span><strong>Winery, La Cygne, KS</strong><small>Forward Motion · Reba · ~3h 30m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://ahscs.com/schedule/" target="_blank" rel="noopener noreferrer"><b>Sep 19<small>PENDING</small></b><span><strong>Lost Creek, Amity, AR</strong><small>AHSCS · Reba · ~3 hr</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://www.occra.com/race-schedule/" target="_blank" rel="noopener noreferrer"><b>Sep 25–26<small>PENDING</small></b><span><strong>David's Donkey Farm, Wanette, OK</strong><small>OCCRA · Reba · ~3h 30m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Sue" data-status="Pending" href="https://www.arkansasenduroseries.com/" target="_blank" rel="noopener noreferrer"><b>Sep 25–26<small>PENDING</small></b><span><strong>Eureka Enduro, AR</strong><small>AES · Sue · ~1h 45m</small><small>Series / venue ↗</small></span></a>
-</section><section><h2>October</h2><a class="race pending" data-bike="Reba" data-status="Pending" href="https://axcracing.com/axc-mxc-schedule/" target="_blank" rel="noopener noreferrer"><b>Oct 2–3<small>PENDING</small></b><span><strong>Loggers Landing, Montier, MO</strong><small>AXC/MXC · Reba · ~4 hr</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://www.occra.com/race-schedule/" target="_blank" rel="noopener noreferrer"><b>Oct 9–10<small>PENDING</small></b><span><strong>Big Fox Ranch, Cameron, OK</strong><small>OCCRA · Reba · ~45 min</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://axcracing.com/axc-mxc-schedule/" target="_blank" rel="noopener noreferrer"><b>Oct 16–17<small>PENDING</small></b><span><strong>Pumpkin Smash, Mountain Grove, MO</strong><small>AXC/MXC · Reba · ~3.5–4 hr</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Daisy" data-status="Pending" href="https://www.hallettracing.net/events/motorcycle-lapping-days/" target="_blank" rel="noopener noreferrer"><b>Oct 23–24<small>PENDING</small></b><span><strong>Hallett Lapping 7, OK</strong><small>HMRC · Daisy · ~2h 45m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Sue" data-status="Pending" href="https://www.arkansasenduroseries.com/" target="_blank" rel="noopener noreferrer"><b>Oct 23–24<small>PENDING</small></b><span><strong>Gudrun Enduro, Hot Springs, AR</strong><small>AES · Sue · ~2h 45m</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Reba" data-status="Pending" href="https://ahscs.com/schedule/" target="_blank" rel="noopener noreferrer"><b>Oct 24<small>PENDING</small></b><span><strong>The Warpath, Cabot, AR</strong><small>AHSCS · Reba · ~3 hr</small><small>Series / venue ↗</small></span></a>
-<a class="race pending" data-bike="Sue" data-status="Pending" href="https://ambcs.com/trails" target="_blank" rel="noopener noreferrer"><b>Oct 24<small>PENDING</small></b><span><strong>Attila the Hun, Hot Springs, AR</strong><small>AMBCS · Sue · ~2h 45m</small><small>Series / venue ↗</small></span></a>
-</section><section><h2>November</h2><a class="race " data-bike="Reba" data-status="Locked" href="https://www.okgoldrush.com/" target="_blank" rel="noopener noreferrer"><b>Nov 5–7<small>LOCKED</small></b><span><strong>Gold Rush XXXI, Hallett, OK</strong><small>Gold Rush · Reba · ~2h 45m</small><small>Event page ↗</small></span></a>
-</section><script>
+<small>Adventure Edition · Dec 22, 2026 snapshot</small>
+<small>One way from Mountainburg, AR, without towing or stops. Verify red projected dates before travel.</small>
+<select aria-label="Activity"><option value="">All activities</option><option>Reba</option><option>Daisy</option><option>Sue</option><option>Extras</option></select>
+<select aria-label="Status"><option value="">All dates</option><option>Published</option><option>Projected</option></select>
+<select aria-label="Month"><option value="">All months</option></select>
+<small id="raceCount" aria-live="polite"></small>
+<div id="agenda"></div>
+<script>
 (()=>{
- const root=document.getElementById('events'),[bike,status]=root.querySelectorAll('select');
+ const events=[
+["2027-01-23","2027-01-24","Chili Cook-Off, Fort Smith AR","Food","Extras","35m","https://www.eventbrite.com/e/9th-annual-chili-cook-off-tickets-2005710394783",false],
+["2027-01-31","2027-02-01","Oldfield Mountains, Chadwick MO","HGP","Reba","3.5h","https://hillbillygranprix.com/events",false],
+["2027-02-06","2027-02-08","Barnwell Mtn National Enduro, Gilmer TX","ANEC","Reba","4h 40m","https://nationalenduro.app/schedule",false],
+["2027-02-13","2027-02-15","Thayer Extreme, Couch MO","AXC/MXC","Reba","4h","https://axcracing.com/axc-mxc-schedule/",true],
+["2027-02-20","2027-02-22","Harrison Hare Scramble, AR","AXC/MXC","Reba","2h","https://axcracing.com/axc-mxc-schedule/",true],
+["2027-02-20","2027-02-22","Hardwood Hills Ranch, Macomb MO","HGP","Reba","4h","https://hillbillygranprix.com/events",false],
+["2027-03-06","2027-03-08","The Compound, Rueter MO","HGP","Reba","3.5h","https://hillbillygranprix.com/events",false],
+["2027-03-07","2027-03-08","Race at the Oasis, Greenbrier AR","AHSCS","Reba","2h","https://www.ahscs.com/forum/viewtopic.php?t=1469",false],
+["2027-03-13","2027-03-15","Hallett Lapping 1, OK","HMRC","Daisy","2.75h","https://www.hallettracing.net/events/motorcycle-lapping-days/",true],
+["2027-03-20","2027-03-22","Hallett CCW, OK","RideSmart","Daisy","2.75h","https://ridesmart.info/schedule",false],
+["2027-03-20","2027-03-22","Blazing Buffalo, Kingston AR","AXC/MXC","Reba","1.5h","https://axcracing.com/axc-mxc-schedule/",true],
+["2027-03-20","2027-03-22","Prairie’s Edge, Cassville MO","HGP","Reba","2.5h","https://hillbillygranprix.com/events",false],
+["2027-03-23","2027-03-25","Eagles Canyon, TX","ChampSchool","Daisy","5.25h","https://www.trackrabbit.com/event/details/10022651-Eagles-Canyon-ChampSchool-Two-Day--2027-03-23",false],
+["2027-03-27","2027-03-29","Rock’n A Farm, Macomb OK","OCCRA","Reba","3.5h","https://www.occra.com/race-schedule/",true],
+["2027-04-02","2027-04-05","Hallett / Westby Classic, OK","CMRA","Daisy","2.75h","https://cmraracing.com/2024-schedule/?date1=2027",false],
+["2027-04-03","2027-04-05","Loaiza Farms, Westphalia MO","HGP","Reba","5.5h","https://hillbillygranprix.com/events",false],
+["2027-04-09","2027-04-11","Crawfest, Tahlequah OK","Food","Extras","1h 40m","https://www.okcrawfest.com/copy-of-be-a-sponsor",false],
+["2027-04-10","2027-04-12","Sasquatch Track, Sasakwa OK","OCCRA","Reba","3h","https://www.occra.com/race-schedule/",true],
+["2027-04-11","2027-04-12","Bear Creek, Kirby AR","AHSCS","Reba","2h 50m","https://www.ahscs.com/forum/viewtopic.php?t=1469",false],
+["2027-04-11","2027-04-12","Iron Mountain XC, DeGray Lake AR","AMBCS","Sue","3h","https://www.ambcs.com/",true],
+["2027-04-15","2027-04-18","Cabot Strawberry Festival, AR","Food","Extras","2h 30m","https://arkansasradio.com/2026/01/cabot-junior-auxiliary-announces-2026-strawberry-festival-april-16-18-in-downtown-cabot/",true],
+["2027-04-16","2027-04-18","Arkansas Folk Festival, Mountain View AR","Folk fest","Extras","3h 05m","https://www.arkansascraftguild.org/artisans-market-on-the-square",false],
+["2027-04-16","2027-04-18","Shindigalicious, Ozark AR","Music fest","Extras","1h 05m","https://facebook.com/Byrds-Adventure-Center-366850720025657",false],
+["2027-04-17","2027-04-19","Ozarks Int’l Raceway, MO","Evolve GT","Daisy","4–4.5h","https://evolvegt.com/events/",false],
+["2027-04-24","2027-04-26","Full Throttle, Okmulgee OK","OCCRA","Reba","2h","https://www.occra.com/race-schedule/",true],
+["2027-04-25","2027-04-27","Eagles Canyon CCW, TX","RideSmart","Daisy","5.25h","https://ridesmart.info/schedule",false],
+["2027-04-25","2027-04-26","Bad Mudder, Mansfield MO","Hard Enduro","Reba","3h 20m","https://www.localgymsandfitness.com/US/Fort-Smith/106019563133421/Toole%27d-Racing-Development",false],
+["2027-04-30","2027-05-03","Toad Suck Daze, Conway AR","Festival","Extras","1h 50m","https://www.toadsuck.org/faqs",false],
+["2027-05-01","2027-05-03","Humming Pines Rumble, St. Joe AR","AXC/MXC","Reba","2.5h","https://axcracing.com/axc-mxc-schedule/",true],
+["2027-05-02","2027-05-03","Sawbriar Bramble, Haworth OK","AHSCS","Reba","3h 05m","https://www.ahscs.com/forum/viewtopic.php?t=1469",false],
+["2027-05-02","2027-05-03","Old Post, Russellville AR","AMBCS","Sue","1.5h","https://www.ambcs.com/",true],
+["2027-05-08","2027-05-10","Hallett Lapping 2, OK","HMRC","Daisy","2.75h","https://www.hallettracing.net/events/motorcycle-lapping-days/",true],
+["2027-05-12","2027-05-17","Rally at the Rock, Combs AR","Dual sport","Reba","1h","https://razorbackriders.org/DualSport.html",true],
+["2027-05-14","2027-05-17","Dirtsurferz Enduro, Eureka Springs AR","MTB","Sue","1h 40m","https://www.bikereg.com/74482",true],
+["2027-05-15","2027-05-17","Hallett CCW, OK","RideSmart","Daisy","2.75h","https://ridesmart.info/schedule",false],
+["2027-05-16","2027-05-17","Darrell Judy Memorial, Pettigrew AR","AHSCS","Reba","1h 20m","https://www.ahscs.com/forum/viewtopic.php?t=1469",false],
+["2027-05-27","2027-05-31","OZ Stage Race, Bentonville/Bella Vista AR","OZ","Sue","1h","https://ozstagerace.com/",false],
+["2027-05-29","2027-05-31","Rose Ranch, Ardmore OK","OCCRA","Reba","4h","https://www.occra.com/race-schedule/",true],
+["2027-05-30","2027-05-31","Timber Rush, Gravelly AR","AHSCS","Reba","2h","https://www.ahscs.com/forum/viewtopic.php?t=1469",false],
+["2027-05-31","2027-06-06","Old Fort Days Rodeo, Fort Smith AR","Rodeo","Extras","35m","https://www.oldfortdaysrodeo.com/",false],
+["2027-06-11","2027-06-14","Eagles Canyon Raceway, TX","CMRA","Daisy","5.25h","https://cmraracing.com/2024-schedule/?date1=2027",false],
+["2027-06-12","2027-06-14","Rock’n A Farm, Macomb OK","OCCRA","Reba","3.5h","https://www.occra.com/race-schedule/",true],
+["2027-06-12","2027-06-14","Hallett Lapping 3, OK","HMRC","Daisy","2.75h","https://www.hallettracing.net/events/motorcycle-lapping-days/",true],
+["2027-06-12","2027-06-14","Hillarosa Havoc, Blevins AR","AXC/MXC","Reba","3h","https://axcracing.com/axc-mxc-schedule/",true],
+["2027-06-17","2027-06-20","Blackberry Festival, McLoud OK","Food","Extras","2h 35m","https://mcloudchamber.com/sponsorship-opportunities.html",true],
+["2027-06-19","2027-06-21","Ozarks Int’l Raceway, MO","Evolve GT","Daisy","4–4.5h","https://evolvegt.com/events/",false],
+["2027-06-20","2027-06-21","Area 51, Lonoke AR","AHSCS","Reba","2h 35m","https://www.ahscs.com/forum/viewtopic.php?t=1469",false],
+["2027-06-20","2027-06-21","Monument Mayhem, Hobbs SP AR","AMBCS","Sue","1.5h","https://www.ambcs.com/",true],
+["2027-06-26","2027-06-28","Moto Farm GP, Parker KS","Forward Motion","Reba","3.5–4h","https://www.forwardmotionharescrambles.com/event-list",true],
+["2027-06-27","2027-06-28","Kessler Mountain Jam, Fayetteville AR","AMBCS","Sue","40m","https://www.ambcs.com/",true],
+["2027-07-03","2027-07-05","Hallett Lapping 4, OK","HMRC","Daisy","2.75h","https://www.hallettracing.net/events/motorcycle-lapping-days/",true],
+["2027-07-03","2027-07-05","Founders, Pettigrew AR","AXC/MXC","Reba","1h 20m","https://axcracing.com/axc-mxc-schedule/",true],
+["2027-07-11","2027-07-12","TBA, North Little Rock AR","AHSCS","Reba","2h 15m","https://www.ahscs.com/forum/viewtopic.php?t=1469",false],
+["2027-07-15","2027-07-18","Johnson Co. Peach Fest, Clarksville AR","Food","Extras","55m","https://www.jocopeachfest.com/",true],
+["2027-07-17","2027-07-18","OK Mower Racing, Claremore OK","Mower racing","Extras","2h 10m","https://visitclaremore.com/events/ok-mower-racing/",true],
+["2027-07-18","2027-07-19","Coler Crush, Bentonville AR","AMBCS","Sue","1h","https://www.ambcs.com/",true],
+["2027-07-22","2027-07-25","Cave City Watermelon Fest, AR","Food","Extras","3h 40m","https://batesvillearea.com/visit/upcoming-events/cave-city-watermelon-festival/",true],
+["2027-07-24","2027-07-26","Eagles Canyon CW, TX","RideSmart","Daisy","5.25h","https://ridesmart.info/schedule",false],
+["2027-07-25","2027-07-26","River Valley Rumble, Fort Smith AR","AMBCS","Sue","35m","https://www.ambcs.com/",true],
+["2027-07-31","2027-08-01","Spring Hill Classic, Barling AR","AMBCS","Sue","35m","https://www.ambcs.com/",true],
+["2027-07-31","2027-08-02","Hallett Lapping 5, OK","HMRC","Daisy","2.75h","https://www.hallettracing.net/events/motorcycle-lapping-days/",true],
+["2027-08-05","2027-08-08","Hope Watermelon Festival, AR","Food","Extras","3h 45m","https://www.hopechamberofcommerce.com/watermelon-festival/",true],
+["2027-08-06","2027-08-09","Eagles Canyon Raceway, TX","CMRA","Daisy","5.25h","https://cmraracing.com/2024-schedule/?date1=2027",false],
+["2027-08-07","2027-08-09","Ozarks Int’l Raceway, MO","Evolve GT","Daisy","4–4.5h","https://evolvegt.com/events/",false],
+["2027-08-08","2027-08-09","Race Around the Lake, Alma AR","AMBCS","Sue","20m","https://www.ambcs.com/",true],
+["2027-08-14","2027-08-16","Greasy Bend, Batesville AR","AXC/MXC","Reba","3.5h","https://axcracing.com/axc-mxc-schedule/",true],
+["2027-08-15","2027-08-16","James Ranch, Pocahontas AR","AHSCS","Reba","4h","https://www.ahscs.com/forum/viewtopic.php?t=1469",false],
+["2027-08-21","2027-08-22","OK Mower Racing, Claremore OK","Mower racing","Extras","2h 10m","https://visitclaremore.com/events/ok-mower-racing/",true],
+["2027-08-24","2027-08-29","Washington Co. Fair, Fayetteville AR","Fair","Extras","40m","https://www.mywashcofair.com/",true],
+["2027-08-28","2027-08-30","Stroud Lake, Stroud OK","OCCRA","Reba","3h","https://www.occra.com/race-schedule/",true],
+["2027-08-28","2027-08-30","Bentonville / Bella Vista Enduro, AR","AES","Sue","1h","https://www.arkansasenduroseries.com/",true],
+["2027-09-05","2027-09-06","Gurdon Light, Gurdon AR","AHSCS","Reba","3h 25m","https://www.ahscs.com/forum/viewtopic.php?t=1469",false],
+["2027-09-11","2027-09-13","Hallett Lapping 6, OK","HMRC","Daisy","2.75h","https://www.hallettracing.net/events/motorcycle-lapping-days/",true],
+["2027-09-11","2027-09-13","The Tsunami, Vilonia AR","AXC/MXC","Reba","2.5h","https://axcracing.com/axc-mxc-schedule/",true],
+["2027-09-11","2027-09-19","Crawford Co. Fair, Mulberry AR","Fair","Extras","25m","https://mulberryar.gov/crawford-county-fair-2026/",true],
+["2027-09-16","2027-09-20","Ozarks International Raceway, MO","ChampSchool","Daisy","4–4.5h","https://www.trackrabbit.com/event/details/10023240-Ozarks-ChampSchool---ChampStreet---ChampPrecision--2027-09-16",false],
+["2027-09-17","2027-09-20","Hallett / planned race debut, OK","CMRA","Daisy","2.75h","https://cmraracing.com/2024-schedule/?date1=2027",false],
+["2027-09-18","2027-09-20","Ozarks Int’l Raceway, MO","Evolve GT","Daisy","4–4.5h","https://evolvegt.com/events/",false],
+["2027-09-18","2027-09-19","OK Mower Racing, Claremore OK","Mower racing","Extras","2h 10m","https://visitclaremore.com/events/ok-mower-racing/",true],
+["2027-09-18","2027-09-19","NW Championship, Devil’s Den AR","AMBCS","Sue","30m","https://www.ambcs.com/",true],
+["2027-09-18","2027-09-20","Winery, La Cygne KS","Forward Motion","Reba","3.5h","https://www.forwardmotionharescrambles.com/event-list",true],
+["2027-09-22","2027-09-27","Bentonville Bike Fest, AR","MTB fest","Sue","1h","https://www.bentonvillebikefest.com/",false],
+["2027-09-24","2027-09-27","Fat Tire Fest, Eureka Springs AR","MTB fest","Sue","1h 40m","https://www.arkansasenduroseries.com/eureka-springs-enduro",true],
+["2027-09-24","2027-10-03","AR-OK State Fair, Fort Smith AR","Fair","Extras","35m","https://www.kayrodgerspark.org/",false],
+["2027-09-25","2027-09-27","David’s Donkey Farm, Wanette OK","OCCRA","Reba","3.5h","https://www.occra.com/race-schedule/",true],
+["2027-09-25","2027-09-27","Eureka Enduro, AR","AES","Sue","1.75h","https://www.arkansasenduroseries.com/",true],
+["2027-10-02","2027-10-04","Loggers Landing, Montier MO","AXC/MXC","Reba","4h","https://axcracing.com/axc-mxc-schedule/",true],
+["2027-10-08","2027-10-10","Rusty Wheels Show, Harrison AR","Tractor show","Extras","2h 10m","https://www.rustywheelsusa.com/",true],
+["2027-10-09","2027-10-11","Big Fox Ranch, Cameron OK","OCCRA","Reba","45m","https://www.occra.com/race-schedule/",true],
+["2027-10-10","2027-10-11","Lost Creek, Amity AR","AHSCS","Reba","2h 50m","https://www.ahscs.com/forum/viewtopic.php?t=1469",false],
+["2027-10-13","2027-10-18","Rally at the Rock, Combs AR","Dual sport","Reba","1h","https://razorbackriders.org/DualSport.html",true],
+["2027-10-14","2027-10-17","Rendezvous in Ozarks, Mulberry Mtn AR","Adventure","Extras","1h approx.","https://www.naturalstateoverland.org/rendezvous-in-the-ozarks",true],
+["2027-10-16","2027-10-18","Pumpkin Smash, Mountain Grove MO","AXC/MXC","Reba","3.5–4h","https://axcracing.com/axc-mxc-schedule/",true],
+["2027-10-22","2027-10-24","OK Mower Racing, Claremore OK","Mower racing","Extras","2h 10m","https://visitclaremore.com/events/ok-mower-racing/",true],
+["2027-10-22","2027-10-24","Bean Fest & Outhouse Races, Mountain View AR","Festival","Extras","3h 05m","https://www.eventeny.com/events/vendor/?id=58776",false],
+["2027-10-22","2027-10-25","Gudrun MTB Festival, Hot Springs AR","MTB fest","Sue","2.75h","https://www.arkansasenduroseries.com/oct-2425-hotsprings-gudrun-enduro",true],
+["2027-10-23","2027-10-25","Hallett Lapping 7, OK","HMRC","Daisy","2.75h","https://www.hallettracing.net/events/motorcycle-lapping-days/",true],
+["2027-10-23","2027-10-25","Gudrun Enduro, Hot Springs AR","AES","Sue","2.75h","https://www.arkansasenduroseries.com/",true],
+["2027-10-24","2027-10-25","Howling Holler, Smithville AR","AHSCS","Reba","4h 05m","https://www.ahscs.com/forum/viewtopic.php?t=1469",false],
+["2027-10-24","2027-10-25","Attila the Hun, Hot Springs AR","AMBCS","Sue","2.75h","https://www.ambcs.com/",true],
+["2027-11-05","2027-11-08","Gold Rush, Hallett OK","Gold Rush","Reba","2.75h","https://www.okgoldrush.com/",false],
+["2027-11-06","2027-11-08","Ozarks Int’l Raceway, MO","Evolve GT","Daisy","4–4.5h","https://evolvegt.com/events/",false],
+["2027-11-20","2027-11-22","Mt. Nebo Enduro, Dardanelle AR","Enduro","Sue","1h 25m","https://www.arkansasenduroseries.com/",true]
+ ];
+ const root=document.getElementById('events'),[activity,status,month]=root.querySelectorAll('select');
+ const agenda=root.querySelector('#agenda');
+ const date=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+ const make=(parent,tag,label='')=>{
+   const el=document.createElement(tag);
+   el.textContent=label;
+   parent.append(el);
+   return el;
+ };
+ const months=Array.from({length:12},(_,i)=>new Date(2027,i,1).toLocaleString('en-US',{month:'long'}));
+ months.forEach((name,i)=>month.add(new Option(name,String(i+1))));
  function filter(){
- let count=0;
- for(const group of root.querySelectorAll('section')){
- const before=count;
- for(const race of group.querySelectorAll('.race')){
- const show=(!bike.value||race.dataset.bike===bike.value)&&(!status.value||race.dataset.status===status.value);
- race.style.display=show?'grid':'none';
- if(show) count++;
+   agenda.replaceChildren();
+   let count=0,group,previous;
+   for(const [start,end,name,series,bike,drive,url,pending] of events){
+     const state=pending?'Projected':'Published';
+     const first=new Date(start),last=new Date(Date.parse(end)-86400000);
+     const m=first.getUTCMonth()+1;
+     if(activity.value && activity.value!==bike || status.value && status.value!==state ||
+       month.value && (+month.value<m || +month.value>last.getUTCMonth()+1)) continue;
+     const key=+month.value||m;
+     if(previous!==key){
+       group=make(agenda,'section');
+       make(group,'h2',months[key-1]);
+       previous=key;
+     }
+     const card=make(group,'article');
+     card.className=pending?'race pending':'race';
+     let range=date(first);
+     if(+first!==+last) range+='–'+(m===last.getUTCMonth()+1?last.getUTCDate():date(last));
+     const day=make(card,'a',range);
+     day.href='https://calendar.google.com/calendar/r/day/'+start.replaceAll('-','/');
+     day.setAttribute('aria-label','Open '+range+' in Google Calendar');
+     make(day,'small',state.toUpperCase());
+     make(day,'small','Calendar ↗');
+     const source=make(card,'a');
+     source.href=url;
+     for(const link of [day,source]){link.target='_blank';link.rel='noopener noreferrer';}
+     make(source,'strong',name);
+     make(source,'small',series+' · '+bike+' · '+drive);
+     make(source,'small','Event page ↗');
+     count++;
+   }
+   root.querySelector('#raceCount').textContent=count?count+(count===1?' event':' events'):'No events match. Try another month or activity.';
  }
- group.style.display=count===before?'none':'block';
- }
- root.querySelector('#raceCount').textContent=count+' events';
- }
- root.addEventListener('change',filter);filter();
+ root.addEventListener('change',filter);
+ filter();
 })();
 </script></main>
 
